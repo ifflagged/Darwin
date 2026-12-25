@@ -1,36 +1,17 @@
-const $prs = {
-  get: this.$prefs?.valueForKey ?? $persistentStore.read,
-  getJson: (key) => JSON.parse($prs.get(key), null, 4),
-  set: (key, value) =>
-    (this.$prefs?.setValueForKey ?? $persistentStore.write)(value, key),
-  setJson: (key, obj) => $prs.set(key, JSON.stringify(obj)),
-};
 
-const $msg = (...a) => {
-  const { $open, $copy, $media, ...r } = typeof a.at(-1) === "object" && a.pop();
-  const [t = "", s = "", b = ""] = a;
-  (this.$notify ??= $notification.post)(t, s, b, {
-    action: $copy ? "clipboard" : "open-url",
-    text: $copy,
-    "update-pasteboard": $copy,
-    clipboard: $copy,
-    "open-url": $open,
-    openUrl: $open,
-    url: $open,
-    mediaUrl: $media,
-    "media-url": $media,
-    ...r,
-  });
-};
-
-const params = new URLSearchParams($request.body);
-const devId = params.get('c_mmbDevId');
-
-if (devId) {
-	$msg('CK获取成功', devId);
-	$prs.set('慢慢买CK', devId);
-} else {
-  $msg('CK获取失败', 'c_mmbDevId参数不存在，请重新再试', $request.body);
-}
-
-$done({});
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+ "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html>
+  <head>
+    <title>503 Backend.max_conn reached</title>
+  </head>
+  <body>
+    <h1>Error 503 Backend.max_conn reached</h1>
+    <p>Backend.max_conn reached</p>
+    <h3>Error 54113</h3>
+    <p>Details: cache-hhr-khhr2060052-HHR 1798214994 280224766</p>
+    <hr>
+    <p>Varnish cache server</p>
+  </body>
+</html>

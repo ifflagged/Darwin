@@ -1,44 +1,17 @@
-/********************************
-Feizhu Remove Ads - Version 1.0
-Please note that you may need to reinstall app for script to work.
 
-QuantumultX rewrite link:
-https://raw.githubusercontent.com/zirawell/R-Store/main/Rule/QuanX/Adblock/App/F/飞猪旅行/rewrite/fliggy.conf
-
-Surge module link:
-https://raw.githubusercontent.com/zirawell/R-Store/main/Rule/Surge/Adblock/App/F/飞猪旅行/fliggy.sgmodule
-********************************/
-
-const url = $request.url;
-if (!$response.body) $done({});
-let body = $response.body;
-let obj = JSON.parse(body);
-// 首页简化
-if (url.includes("mtop.fliggy.ssif.pattern.home")) {
-  const designedStructure = {
-    "s_vertical_homepage_inner_scroll_layout": [
-      "s_vertical_homepage_search_btns_2022",
-      "s_vertical_homepage_kingkong_2022"
-    ],
-    "root": [
-      "s_vertical_homepage_inner_scroll_layout",
-      "s_vertical_homepage_cheap_2021_5",
-      "s_vertical_homepage_wonderful_journey_channel",
-      "s_vertical_homepage_cheap_bottom_gap",
-      "s_vertical_homepage_topservice_layout"
-    ],
-    "s_share_guessyoulike_home_gul_tab_layout": [
-      "s_share_guessyoulike_home_gul_tab_2021"
-    ]
-  };
-  if (typeof obj?.data?.hierarchy?.structure !== "undefined") {
-    obj.data.hierarchy.structure = designedStructure;
-  }
-// 产品页底部咨询框
-} else if (url.includes("mtop.fliggy.traveldetail.ultron.detail.firstscreen")) {
-  if (typeof obj?.data?.sellerConsultV2 !== "undefined") {
-    delete obj.data.sellerConsultV2;
-  }
-}
-body = JSON.stringify(obj);
-$done({body});
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+ "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html>
+  <head>
+    <title>503 Backend.max_conn reached</title>
+  </head>
+  <body>
+    <h1>Error 503 Backend.max_conn reached</h1>
+    <p>Backend.max_conn reached</p>
+    <h3>Error 54113</h3>
+    <p>Details: cache-bur-kbur8200135-BUR 1798215045 1097261570</p>
+    <hr>
+    <p>Varnish cache server</p>
+  </body>
+</html>

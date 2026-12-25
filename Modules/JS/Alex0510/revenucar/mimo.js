@@ -1,35 +1,17 @@
 
-/*
-mimo
-https://api.getmimo.com/v1/subscriptions
-*/
-
-var obj = JSON.parse($response.body);
-
-obj = {
-  "isActive": true,
-  "source": "ios",
-  "status": "active",
-  "trialEndAt": "2029-04-17T10:04:16+00:00",
-  "subscriptions": [
-    {
-      "isActive": true,
-      "source": "ios",
-      "status": "active",
-      "trialEndAt": "2029-04-17T10:04:16+00:00",
-      "interval": "yearly",
-      "intervalCount": 1,
-      "activeUntil": "2029-04-17T10:04:16+00:00",
-      "createdAt": "2020-04-10T10:04:16+00:00",
-      "clientSecret": "",
-      "canceledAt": "2020-04-10T11:33:26.5370818+00:00"
-    }
-  ],
-  "interval": "yearly",
-  "intervalCount": 1,
-  "activeUntil": "2029-04-17T10:04:16+00:00",
-  "createdAt": "2020-04-10T10:04:16+00:00",
-  "clientSecret": "",
-  "canceledAt": "2020-04-10T11:33:26.5370818+00:00"
-}
-$done({body: JSON.stringify(obj)});
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+ "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html>
+  <head>
+    <title>503 Backend.max_conn reached</title>
+  </head>
+  <body>
+    <h1>Error 503 Backend.max_conn reached</h1>
+    <p>Backend.max_conn reached</p>
+    <h3>Error 54113</h3>
+    <p>Details: cache-hhr-khhr2060037-HHR 1798214999 2045961422</p>
+    <hr>
+    <p>Varnish cache server</p>
+  </body>
+</html>

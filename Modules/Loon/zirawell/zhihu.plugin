@@ -58,21 +58,21 @@ response if ${url} ~= /^https?:\/\/api\.zhihu\.com\/distribute\/rhea\/qa_ad_card
 
 [Script]
 # 首页 悬浮图标,顶部横幅,开屏广告,关注页推荐,推荐信息流,热榜信息流,热榜直播,回答底部卡片
-response if ${url} ~= /^https?:\/\/api\.zhihu\.com\/commercial_api\/app_float_layer/i then script("https://github.com/ifflagged/Darwin/raw/main/Modules/JS/zirawell/zhihu/zhihu.js") with tag="zhihu", requires_body=true
+response if ${url} ~= /^https?:\/\/api\.zhihu\.com\/commercial_api\/app_float_layer/i then script("https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/zhihu.js") with tag="zhihu", requires_body=true
 
-response if ${url} ~= /^https?:\/\/api\.zhihu\.com\/(moments_v\d|topstory\/recommend(_v\d)?)/i then script("https://github.com/ifflagged/Darwin/raw/main/Modules/JS/zirawell/zhihu/zhihu.js") with tag="zhihu", requires_body=true
+response if ${url} ~= /^https?:\/\/api\.zhihu\.com\/(moments_v\d|topstory\/recommend(_v\d)?)/i then script("https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/zhihu.js") with tag="zhihu", requires_body=true
 
-response if ${url} ~= /^https?:\/\/api\.zhihu\.com\/v2\/topstory\/hot-lists\/everyone-seeing\?/i then script("https://github.com/ifflagged/Darwin/raw/main/Modules/JS/zirawell/zhihu/zhihu.js") with tag="zhihu", requires_body=true
+response if ${url} ~= /^https?:\/\/api\.zhihu\.com\/v2\/topstory\/hot-lists\/everyone-seeing\?/i then script("https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/zhihu.js") with tag="zhihu", requires_body=true
 
-response if ${url} ~= /^https?:\/\/api\.zhihu\.com\/next-(bff|data|render)\?/i then script("https://github.com/ifflagged/Darwin/raw/main/Modules/JS/zirawell/zhihu/zhihu.js") with tag="zhihu", requires_body=true
+response if ${url} ~= /^https?:\/\/api\.zhihu\.com\/next-(bff|data|render)\?/i then script("https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/zhihu.js") with tag="zhihu", requires_body=true
 
-response if ${url} ~= /^https?:\/\/api\.zhihu\.com\/(v\d\/)?questions\/\d+\/(feeds|answers)\?/i then script("https://github.com/ifflagged/Darwin/raw/main/Modules/JS/zirawell/zhihu/zhihu.js") with tag="zhihu", requires_body=true
+response if ${url} ~= /^https?:\/\/api\.zhihu\.com\/(v\d\/)?questions\/\d+\/(feeds|answers)\?/i then script("https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/zhihu.js") with tag="zhihu", requires_body=true
 
-response if ${url} ~= /^https?:\/\/www\.zhihu\.com\/api\/v\d\/(answers|articles)\/\d+\/recommendations?/i then script("https://github.com/ifflagged/Darwin/raw/main/Modules/JS/zirawell/zhihu/zhihu.js") with tag="zhihu", requires_body=true
+response if ${url} ~= /^https?:\/\/www\.zhihu\.com\/api\/v\d\/(answers|articles)\/\d+\/recommendations?/i then script("https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/zhihu.js") with tag="zhihu", requires_body=true
 
-response if ${url} ~= /^https?:\/\/appcloud2\.zhihu\.com\/v\d\/config/i then script("https://github.com/ifflagged/Darwin/raw/main/Modules/JS/zirawell/zhihu/zhihu.js") with tag="zhihu", requires_body=true
+response if ${url} ~= /^https?:\/\/appcloud2\.zhihu\.com\/v\d\/config/i then script("https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/zhihu.js") with tag="zhihu", requires_body=true
 
-response if ${url} ~= /^https?:\/\/m-cloud\.zhihu\.com\/api\/cloud\/config\/all\?/i then script("https://github.com/ifflagged/Darwin/raw/main/Modules/JS/zirawell/zhihu/zhihu.js") with tag="zhihu", requires_body=true
+response if ${url} ~= /^https?:\/\/m-cloud\.zhihu\.com\/api\/cloud\/config\/all\?/i then script("https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/zhihu.js") with tag="zhihu", requires_body=true
 
 [MITM]
 hostname = api.zhihu.com, www.zhihu.com, appcloud2.zhihu.com, m-cloud.zhihu.com, zhuanlan.zhihu.com, zhstatic.zhihu.com

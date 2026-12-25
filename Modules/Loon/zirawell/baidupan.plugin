@@ -30,9 +30,9 @@ request if ${url} ~= /^https?:\/\/rp\.hpplay\.cn\/logouts/i then reject(200)
 response if ${url} ~= /^https?:\/\/pan\.baidu\.com\/buy\/ad\//i then response.body.mock("text", "", 200)
 
 [Script]
-response if ${url} ~= /^https?:\/\/pan\.baidu\.com\/api\/getsyscfg\?/i then script("https://github.com/ifflagged/Darwin/raw/main/Modules/JS/zirawell/baidupan/baiduPan.js") with tag="baidupan", requires_body=true
+response if ${url} ~= /^https?:\/\/pan\.baidu\.com\/api\/getsyscfg\?/i then script("https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/baiduPan.js") with tag="baidupan", requires_body=true
 
-response if ${url} ~= /^https?:\/\/pan\.baidu\.com\/rest\/\d\.\d\/membership\/user/i then script("https://github.com/ifflagged/Darwin/raw/main/Modules/JS/zirawell/baidupan/baiduPan.js") with tag="baidupan", requires_body=true
+response if ${url} ~= /^https?:\/\/pan\.baidu\.com\/rest\/\d\.\d\/membership\/user/i then script("https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/baiduPan.js") with tag="baidupan", requires_body=true
 
 [MITM]
 hostname = pan.baidu.com, ndstatic.cdn.bcebos.com, staticsns.cdn.bcebos.com, issuecdn.baidupcs.com, update.pan.baidu.com, fc-video.cdn.bcebos.com, rp.hpplay.cn

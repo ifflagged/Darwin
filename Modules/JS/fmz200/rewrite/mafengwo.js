@@ -1,33 +1,17 @@
-/********************************
-Mafengwo Remove Ads - Version 1.0
-Please note that you may need to reinstall app for script to work.
 
-QuantumultX rewrite link:
-https://raw.githubusercontent.com/zirawell/R-Store/main/Rule/QuanX/Adblock/App/M/马蜂窝/rewrite/mafengwo.conf
-
-Surge module link:
-https://raw.githubusercontent.com/zirawell/R-Store/main/Rule/Surge/Adblock/App/M/马蜂窝/mafengwo.sgmodule
-********************************/
-
-const url = $request.url;
-if (!$response.body) $done({});
-let body = $response.body;
-let obj = JSON.parse(body);
-// 打卡提醒
-if (url.includes("/get_profile")) {
-  if (obj?.data?.user_info?.daka_guide_info) {
-    obj.data.user_info.daka_guide_info.is_show_tip = 0;
-    obj.data.user_info.daka_guide_info.tip = "";
-  }
-// 我的页推广内容
-} else if (url.includes("/get_list")) {
-  if (obj?.data?.list?.length > 0) {
-    obj.data.list = obj.data.list.filter(function (item) {
-      if (item.style != "inspire") {
-        return item;
-      }
-    });
-  }
-}
-body = JSON.stringify(obj);
-$done({body});
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+ "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html>
+  <head>
+    <title>503 Backend.max_conn reached</title>
+  </head>
+  <body>
+    <h1>Error 503 Backend.max_conn reached</h1>
+    <p>Backend.max_conn reached</p>
+    <h3>Error 54113</h3>
+    <p>Details: cache-bur-kbur8200144-BUR 1798215017 2863782116</p>
+    <hr>
+    <p>Varnish cache server</p>
+  </body>
+</html>

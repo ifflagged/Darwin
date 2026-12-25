@@ -1,8 +1,17 @@
-/*
-adguard pro
-https://mobile-api.adguard.com/api/1.0/ios_validate_receipt
-*/
 
-var obj = JSON.parse($response.body);
-obj = {"products":[{"product_id":"com.adguard.lifetimePurchase","premium_status":"ACTIVE"}]}
-$done({body: JSON.stringify(obj)});
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+ "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html>
+  <head>
+    <title>503 Backend.max_conn reached</title>
+  </head>
+  <body>
+    <h1>Error 503 Backend.max_conn reached</h1>
+    <p>Backend.max_conn reached</p>
+    <h3>Error 54113</h3>
+    <p>Details: cache-bur-kbur8200108-BUR 1798214998 1220346135</p>
+    <hr>
+    <p>Varnish cache server</p>
+  </body>
+</html>
