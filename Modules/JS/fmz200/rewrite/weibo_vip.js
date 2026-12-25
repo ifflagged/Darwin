@@ -1,17 +1,23 @@
+/**
+ * @author fmz200
+ * @function 解锁微博会员图标
+ * @date 2024-06-13 09:20:00
+ * 
+ * [MITM]
+ * hostname = new.vip.weibo.cn
+ * 
+ * [rewrite_local]
+ * ^https?://new\.vip\.weibo\.cn/aj/appicon/list url script-response-body https://github.com/fmz200/wool_scripts/raw/main/Scripts/weibo/weibo_vip.js
+ */
 
-<?xml version="1.0" encoding="utf-8"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
- "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<html>
-  <head>
-    <title>503 Backend.max_conn reached</title>
-  </head>
-  <body>
-    <h1>Error 503 Backend.max_conn reached</h1>
-    <p>Backend.max_conn reached</p>
-    <h3>Error 54113</h3>
-    <p>Details: cache-bur-kbur8200051-BUR 1798215031 3009378117</p>
-    <hr>
-    <p>Varnish cache server</p>
-  </body>
-</html>
+let body = $response.body;
+let obj = JSON.parse(body);
+
+if (obj.data?.list) {
+  obj.data.list.forEach(function (item) {
+    item.cardType = "2";
+    item.tag = "";
+  });
+}
+
+$done({body: JSON.stringify(obj)});

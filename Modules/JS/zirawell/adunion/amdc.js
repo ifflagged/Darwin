@@ -1,17 +1,38 @@
+/********************************
+AMDC - Version 1.0
+Please note that you may need to reinstall app for script to work.
 
-<?xml version="1.0" encoding="utf-8"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
- "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<html>
-  <head>
-    <title>503 Backend.max_conn reached</title>
-  </head>
-  <body>
-    <h1>Error 503 Backend.max_conn reached</h1>
-    <p>Backend.max_conn reached</p>
-    <h3>Error 54113</h3>
-    <p>Details: cache-bur-kbur8200071-BUR 1798215044 2291124972</p>
-    <hr>
-    <p>Varnish cache server</p>
-  </body>
-</html>
+QuantumultX rewrite link:
+https://raw.githubusercontent.com/zirawell/R-Store/main/Rule/QuanX/Adblock/App/#/广告联盟/rewrite/adUnion.conf
+
+Surge module link:
+https://raw.githubusercontent.com/zirawell/R-Store/main/Rule/Surge/Adblock/App/#/广告联盟/adUnion.sgmodule
+********************************/
+
+const url = $request.url;
+const header = $request.headers;
+const ua = header["User-Agent"] || header["user-agent"];
+
+if (url.includes("/amdc/mobileDispatch")) {
+  // 高德地图
+  if (ua.includes("AMapiPhone") ||
+      // 阿里巴巴
+      ua.includes("Alibaba") ||
+      // 菜鸟
+      ua.includes("Cainiao4iPhone") ||
+      // 飞猪旅行
+      ua.includes("%E9%A3%9E%E7%8C%AA%E6%97%85%E8%A1%8C") ||
+      // 盒马
+      ua.includes("Hema4iPhone") ||
+      // 闲鱼
+      //ua.includes("%E9%97%B2%E9%B1%BC") ||
+      // 淘宝
+      ua.includes("%E6%B7%98%E5%AE%9D")
+  ) {
+    $done({status: "HTTP/1.1 404 Not Found"});
+  } else {
+    $done({});
+  }
+} else {
+  $done({});
+}

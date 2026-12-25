@@ -1,17 +1,36 @@
+/********************************
+51Job Remove Ads - Version 1.0
+Please note that you may need to reinstall app for script to work.
 
-<?xml version="1.0" encoding="utf-8"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
- "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<html>
-  <head>
-    <title>503 Backend.max_conn reached</title>
-  </head>
-  <body>
-    <h1>Error 503 Backend.max_conn reached</h1>
-    <p>Backend.max_conn reached</p>
-    <h3>Error 54113</h3>
-    <p>Details: cache-bur-kbur8200121-BUR 1798215020 1190646098</p>
-    <hr>
-    <p>Varnish cache server</p>
-  </body>
-</html>
+QuantumultX rewrite link:
+https://raw.githubusercontent.com/zirawell/R-Store/main/Rule/QuanX/Adblock/App/Q/前程无忧51job/rewrite/51job.conf
+
+Surge module link:
+https://raw.githubusercontent.com/zirawell/R-Store/main/Rule/Surge/Adblock/App/Q/前程无忧51job/51job.sgmodule
+********************************/
+
+const url = $request.url;
+if (!$response.body) $done({});
+let body = $response.body;
+let obj = JSON.parse(body);
+// 首页信息流净化
+if (url.includes("job-tab-dynamic")) {
+	if (obj.resultbody?.adsTabFeeds && obj.resultbody.adsTabFeeds.length > 0) {
+		delete obj.resultbody.adsTabFeeds;
+	}
+// 我的页净化
+} else if (url.includes("my-page")) {
+	// VIP开通栏
+	if (obj.resultbody?.vipInfo) {
+		obj.resultbody.vipInfo.isVip = true;
+	}
+	if (obj.resultbody?.rightsGuidanceCopy) {
+		delete obj.resultbody.rightsGuidanceCopy;
+	}
+	// 求职工具
+	if (obj.resultbody?.jobToolInfoList && obj.resultbody.jobToolInfoList.length > 0) {
+		delete obj.resultbody.jobToolInfoList;
+	}
+}
+body = JSON.stringify(obj);
+$done({body});

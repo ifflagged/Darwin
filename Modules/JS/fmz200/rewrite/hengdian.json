@@ -1,17 +1,32 @@
-
-<?xml version="1.0" encoding="utf-8"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
- "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<html>
-  <head>
-    <title>503 Backend.max_conn reached</title>
-  </head>
-  <body>
-    <h1>Error 503 Backend.max_conn reached</h1>
-    <p>Backend.max_conn reached</p>
-    <h3>Error 54113</h3>
-    <p>Details: cache-bur-kbur8200165-BUR 1798215004 966001196</p>
-    <hr>
-    <p>Varnish cache server</p>
-  </body>
-</html>
+{
+  "code": "200",
+  "data": {
+    "bannerSettingsDetailList": [
+      {
+        "author": "",
+        "datetime": null,
+        "productCode": "",
+        "title": "",
+        "integralRedemptionDetails": "",
+        "bannnerUrl": "null",
+        "confUrl": "",
+        "description": "",
+        "movieNum": "",
+        "promotionLinkPage": "0",
+        "sequenceNum": "0"
+      }
+    ],
+    "cinemaGroupName": "",
+    "cinemaName": "",
+    "endDate": "2023-12-31 23:59:59",
+    "groupSettingsResponse": null,
+    "id": "26",
+    "placingPosition": "1",
+    "startDate": "2021-03-01 00:00:00",
+    "cinemaCode": "",
+    "name": "启动页"
+  },
+  "timestamp": "1688799977563",
+  "msg": "OK",
+  "ok": "true"
+}
