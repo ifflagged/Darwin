@@ -1,29 +1,17 @@
-/********************************
-Umetrip Remove Ads - Version 1.0
-Please note that you may need to reinstall app for script to work.
 
-QuantumultX rewrite link:
-https://raw.githubusercontent.com/zirawell/R-Store/main/Rule/QuanX/Adblock/App/H/航旅纵横/rewrite/umetrip.conf
-
-Surge module link:
-https://raw.githubusercontent.com/zirawell/R-Store/main/Rule/Surge/Adblock/App/H/航旅纵横/umetrip.sgmodule
-********************************/
-
-const url = $request.url;
-const header = $request.headers;
-const ua = $request.headers.rpid || $request.headers.Rpid;
-const blockIds = [
-	"1000002",
-	"1000019",
-	"1430064",
-	"1120002",
-	"1130016",
-    "1370286",
-    "1370126"
-];
-
-if (blockIds.includes(ua)) {
-	$done({status: "HTTP/1.1 404 Not Found"});
-} else {
-	$done();
-}
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+ "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html>
+  <head>
+    <title>503 Backend.max_conn reached</title>
+  </head>
+  <body>
+    <h1>Error 503 Backend.max_conn reached</h1>
+    <p>Backend.max_conn reached</p>
+    <h3>Error 54113</h3>
+    <p>Details: cache-hhr-khhr2060032-HHR 1798404789 2881021827</p>
+    <hr>
+    <p>Varnish cache server</p>
+  </body>
+</html>

@@ -1,23 +1,17 @@
-/**
- * @author Sliverkiss
- * @function 中国人保app 去广告
- * @date 2024-02-18 18:18:00
- */
 
-const Body = JSON.parse($response.body);
-const url = $request.url;
-
-const actions = {
-  'homeInit': () => {
-    Body.data.startupPage = {};
-    Body.data.templates = Body.data.templates.filter(e => !e.name.match(/主轮播图|保险推荐|专享|腰封轮播图|浮标配置|二楼营销位|首页主题/));
-  },
-  'myPageConfigList': () => {
-    Body.data.YFList = [];
-  }
-};
-
-const actionKey = Object.keys(actions).find(key => url.includes(key));
-actions[actionKey]?.();
-
-$done({body: JSON.stringify(Body)});
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+ "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html>
+  <head>
+    <title>503 Backend.max_conn reached</title>
+  </head>
+  <body>
+    <h1>Error 503 Backend.max_conn reached</h1>
+    <p>Backend.max_conn reached</p>
+    <h3>Error 54113</h3>
+    <p>Details: cache-hhr-khhr2060056-HHR 1798404773 3170975890</p>
+    <hr>
+    <p>Varnish cache server</p>
+  </body>
+</html>
