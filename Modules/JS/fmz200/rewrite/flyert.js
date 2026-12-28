@@ -1,17 +1,28 @@
+/********************************
+Flyert Remove Ads - Version 1.0
+Please note that you may need to reinstall app for script to work.
 
-<?xml version="1.0" encoding="utf-8"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
- "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<html>
-  <head>
-    <title>503 Backend.max_conn reached</title>
-  </head>
-  <body>
-    <h1>Error 503 Backend.max_conn reached</h1>
-    <p>Backend.max_conn reached</p>
-    <h3>Error 54113</h3>
-    <p>Details: cache-hhr-khhr2060032-HHR 1798404746 2880099066</p>
-    <hr>
-    <p>Varnish cache server</p>
-  </body>
-</html>
+QuantumultX rewrite link:
+https://raw.githubusercontent.com/zirawell/R-Store/main/Rule/QuanX/Adblock/App/F/飞客/rewrite/flyert.conf
+
+Surge module link:
+https://raw.githubusercontent.com/zirawell/R-Store/main/Rule/Surge/Adblock/App/F/飞客/flyert.sgmodule
+********************************/
+
+let body = $response.body;
+let headers = $response.headers;
+if (!$response.body) $done({});
+const isJson = headers["Content-Type"] == "application/json";
+if (isJson) {
+  let obj = JSON.parse(body);
+  if (obj?.Variables) {
+    let variables = obj.Variables;
+    if (variables.data && variables.data.adv) {
+      variables.data.adv = {};
+    }
+  }
+  body = JSON.stringify(obj);
+  $done({body});
+} else {
+  $done();
+}

@@ -1,17 +1,39 @@
+//参考@yichahucha 的脚本
 
-<?xml version="1.0" encoding="utf-8"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
- "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<html>
-  <head>
-    <title>503 Backend.max_conn reached</title>
-  </head>
-  <body>
-    <h1>Error 503 Backend.max_conn reached</h1>
-    <p>Backend.max_conn reached</p>
-    <h3>Error 54113</h3>
-    <p>Details: cache-bur-kbur8200102-BUR 1798404737 3756156045</p>
-    <hr>
-    <p>Varnish cache server</p>
-  </body>
-</html>
+const launchAdUrl1 = '/interface/sdk/sdkad.php';
+const launchAdUrl2 = '/wbapplua/wbpullad.lua';
+
+// function needModify(url) {
+// 	if(url.indexOf(launchAdUrl1) > -1 || url.indexOf(launchAdUrl2) > -1) {
+// 		return true;
+// 	}
+// 	return false;
+// }
+
+function modifyMain(url, data) {
+	if(url.indexOf(launchAdUrl1) > -1) {
+		let temp = data.match(/\{.*\}/);
+		if(!temp) return data;
+		data = JSON.parse(temp);
+		if (data.ads) data.ads = [];
+		if (data.background_delay_display_time) data.background_delay_display_time = 60 * 60 * 24 * 1000;
+		if (data.show_push_splash_ad) data.show_push_splash_ad = false;
+		return JSON.stringify(data) + 'OK';
+	}
+	if(url.indexOf(launchAdUrl2) > -1) {
+		data = JSON.parse(data);
+		if (data.cached_ad && data.cached_ad.ads) {
+			data.cached_ad.ads = [];
+		}
+		return JSON.stringify(data);
+	}
+	return data;
+}
+
+var body = $response.body;
+var url = $request.url;
+// if(needModify(url)) {
+body = modifyMain(url, body);
+// }
+
+$done({ body });

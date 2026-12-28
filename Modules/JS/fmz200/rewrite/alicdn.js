@@ -1,17 +1,16 @@
+/********************************
+Alicdn Remove Ads - Version 1.0
+Please note that you may need to reinstall app for script to work.
 
-<?xml version="1.0" encoding="utf-8"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
- "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<html>
-  <head>
-    <title>503 Backend.max_conn reached</title>
-  </head>
-  <body>
-    <h1>Error 503 Backend.max_conn reached</h1>
-    <p>Backend.max_conn reached</p>
-    <h3>Error 54113</h3>
-    <p>Details: cache-bur-kbur8200136-BUR 1798404747 4176249225</p>
-    <hr>
-    <p>Varnish cache server</p>
-  </body>
-</html>
+QuantumultX rewrite link:
+https://raw.githubusercontent.com/zirawell/R-Store/main/Rule/QuanX/Adblock/App/#/广告联盟/rewrite/adUnion.conf
+
+Surge module link:
+https://raw.githubusercontent.com/zirawell/R-Store/main/Rule/Surge/Adblock/App/#/广告联盟/adUnion.sgmodule
+********************************/
+
+const url = $request.url;
+if (!$response.body) $done({});
+let body = $response.body;
+body = body.replace(/!function (e, t)/g, '!function0 (e, t)');
+$done({body});

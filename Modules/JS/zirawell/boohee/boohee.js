@@ -1,17 +1,42 @@
+/********************************
+Boohee Remove Ads - Version 1.0
+Checkout Source - https://kelee.one/Resource/Script/BooHee/BooHee_remove_ads.js
+Please note that you may need to reinstall app for script to work.
 
-<?xml version="1.0" encoding="utf-8"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
- "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<html>
-  <head>
-    <title>503 Backend.max_conn reached</title>
-  </head>
-  <body>
-    <h1>Error 503 Backend.max_conn reached</h1>
-    <p>Backend.max_conn reached</p>
-    <h3>Error 54113</h3>
-    <p>Details: cache-bur-kbur8200134-BUR 1798404789 3637521376</p>
-    <hr>
-    <p>Varnish cache server</p>
-  </body>
-</html>
+QuantumultX rewrite link:
+https://raw.githubusercontent.com/zirawell/R-Store/main/Rule/QuanX/Adblock/App/B/薄荷健康/rewrite/boohee.conf
+
+Surge module link:
+https://raw.githubusercontent.com/zirawell/R-Store/main/Rule/Surge/Adblock/App/B/薄荷健康/boohee.sgmodule
+********************************/
+
+const url = $request.url;
+if (!$response.body) $done({});
+let obj = JSON.parse($response.body);
+
+if (url.includes("/index/plaza-flow?")) {
+  if (obj?.data?.contents && obj.data.contents.length > 0) {
+    obj.data.contents = obj.data.contents.filter(item => item.type !== 4);
+  }
+}
+
+if (url.includes("/index?")) {
+  delete obj.data.recom_cards;
+  delete obj.data.recom_btns;
+}
+
+if (url.includes("/index/plaza")) {
+  delete obj.data.tabs[1].badge;
+  delete obj.data.recommend_ads;
+}
+
+if (url.includes("/string/market_page?title=metabolism_config")) {
+  delete obj.dtop_banner;
+  delete obj.diagnos_config;
+  delete obj.partner_hospital;
+  delete obj.question_answer;
+  delete obj.product;
+  delete obj.brand_story;
+}
+
+$done({body: JSON.stringify(obj)});
