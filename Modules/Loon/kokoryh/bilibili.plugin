@@ -42,7 +42,7 @@ request if ${url} ~= /^https:\/\/grpc\.biliapi\.net\/bilibili\.(?:app\.viewunite
 
 request if ${url} ~= /^https:\/\/(?:grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.community\.service\.dm\.v1\.DM\/DmSegMobile$/i then script("https://github.com/ifflagged/Darwin/raw/main/Modules/JS/kokoryh/bilibili/bilibili.protobuf.request.js", {${bsbHost}, ${bsbPolicy}, ${logLevel}}) with tag="空降助手", timeout=10, requires_body=true, binary_body_mode=true
 
-request if ${url} ~= /^https:\/\/app\.bilibili\.com\/bsb\/seek\/[^.]+\/\d+\.jpg/i then script("https://github.com/ifflagged/Darwin/raw/main/Modules/JS/kokoryh/bilibili/bilibili.bsb.js") with tag="空降助手.notify", enable=${空降助手}, binary_body_mode=true
+request if ${url} ~= /^https:\/\/app\.bilibili\.com\/bsb\/seek\/[^\/]+\/\d+\.jpg/i then script("https://github.com/ifflagged/Darwin/raw/main/Modules/JS/kokoryh/bilibili/bilibili.bsb.js") with tag="空降助手.notify", enable=${空降助手}, binary_body_mode=true
 
 response if ${url} ~= /^https:\/\/app\.bilibili\.com\/x\/resource\/show\/skin\?/i then script("https://github.com/ifflagged/Darwin/raw/main/Modules/JS/kokoryh/bilibili/bili-suit-diy.js") with tag="bilibili.skin", requires_body=true
 

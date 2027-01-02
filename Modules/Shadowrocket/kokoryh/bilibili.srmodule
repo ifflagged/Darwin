@@ -43,7 +43,7 @@ https:\/\/app\.bilibili\.com\/x\/v2\/search\/square\? data-type=text data="{"cod
 
 空降助手 = type=http-request, pattern=^https:\/\/(?:grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.community\.service\.dm\.v1\.DM\/DmSegMobile$, script-path=https://github.com/ifflagged/Darwin/raw/main/Modules/JS/kokoryh/bilibili/bilibili.protobuf.request.js, requires-body=true, binary-body-mode=true, max-size=-1, timeout=10, argument="{"bsbHost":"{{{空降助手域名}}}","bsbPolicy":"{{{空降助手策略}}}","logLevel":"{{{日志等级}}}"}"
 
-{{{空降助手}}}.notify = type=http-request, pattern=^https:\/\/app\.bilibili\.com\/bsb\/seek\/[^.]+\/\d+\.jpg, script-path=https://github.com/ifflagged/Darwin/raw/main/Modules/JS/kokoryh/bilibili/bilibili.bsb.js, binary-body-mode=true, max-size=-1
+{{{空降助手}}}.notify = type=http-request, pattern=^https:\/\/app\.bilibili\.com\/bsb\/seek\/[^/]+\/\d+\.jpg, script-path=https://github.com/ifflagged/Darwin/raw/main/Modules/JS/kokoryh/bilibili/bilibili.bsb.js, binary-body-mode=true, max-size=-1
 
 bilibili.skin = type=http-response, pattern=^https:\/\/app\.bilibili\.com\/x\/resource\/show\/skin\?, script-path=https://github.com/ifflagged/Darwin/raw/main/Modules/JS/kokoryh/bilibili/bili-suit-diy.js, requires-body=true, max-size=-1
 
